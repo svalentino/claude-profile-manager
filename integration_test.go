@@ -36,7 +36,7 @@ func newCLIMachine(t *testing.T, binary, bash string) cliMachine {
 		}
 		m.env = append(m.env, item)
 	}
-	m.env = append(m.env, "HOME="+m.home, "PATH="+m.bin+string(os.PathListSeparator)+filepath.Dir(binary)+string(os.PathListSeparator)+os.Getenv("PATH"), "SHELL="+bash, "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=/dev/null", "GIT_AUTHOR_NAME=CPM Test", "GIT_AUTHOR_EMAIL=test@example.invalid", "GIT_COMMITTER_NAME=CPM Test", "GIT_COMMITTER_EMAIL=test@example.invalid", "GIT_TERMINAL_PROMPT=0")
+	m.env = append(m.env, "HOME="+m.home, "PATH="+m.bin+string(os.PathListSeparator)+filepath.Dir(binary)+string(os.PathListSeparator)+os.Getenv("PATH"), "SHELL="+bash, "CPM_SECURITY_BIN="+filepath.Join(m.bin, "security"), "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=/dev/null", "GIT_AUTHOR_NAME=CPM Test", "GIT_AUTHOR_EMAIL=test@example.invalid", "GIT_COMMITTER_NAME=CPM Test", "GIT_COMMITTER_EMAIL=test@example.invalid", "GIT_TERMINAL_PROMPT=0")
 	return m
 }
 
