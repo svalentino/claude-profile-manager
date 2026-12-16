@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/jakubkontra/claude-profile-manager/raw/main/assets/logo.svg" width="140" alt="cpm logo" />
+  <img src="assets/logo.svg" width="140" alt="cpm logo" />
 </p>
 
 <h1 align="center">cpm</h1>
@@ -7,13 +7,6 @@
 <p align="center">
   <strong>Claude Profile Manager</strong> — run multiple Claude Code accounts side-by-side<br/>
   with isolated credentials, shared config, and zero overhead.
-</p>
-
-<p align="center">
-  <a href="https://github.com/jakubkontra/claude-profile-manager/actions/workflows/test.yml"><img src="https://github.com/jakubkontra/claude-profile-manager/actions/workflows/test.yml/badge.svg" alt="Tests" /></a>
-  <a href="https://github.com/jakubkontra/claude-profile-manager/releases/latest"><img src="https://img.shields.io/github/v/release/jakubkontra/claude-profile-manager?label=version" alt="Latest Release" /></a>
-  <a href="https://github.com/jakubkontra/claude-profile-manager/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License" /></a>
-  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey" alt="Platform: macOS | Linux" />
 </p>
 
 <p align="center">
@@ -26,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="https://github.com/jakubkontra/claude-profile-manager/raw/main/assets/demo.svg" width="700" alt="cpm demo" />
+  <img src="assets/demo.svg" width="700" alt="cpm demo" />
 </p>
 
 ---
@@ -53,58 +46,30 @@ claude-vertex       # Company via Google Cloud Vertex AI
 - **Cloud sync** — keep settings in sync across machines via a private git repo, with secret scanning and conflict-safe pulls.
 - **Safe by default** — `--dry-run` previews, local-edit detection on re-sync, backups before overwriting.
 - **Scriptable** — `--json` output, `cpm exec`, meaningful exit codes, completions for bash, zsh, fish and PowerShell.
-- **Easy to install** — Homebrew, Nix, GitHub Releases or `go install`; self-updates with `cpm upgrade`.
+- **Built from audited source** — this fork is vendored and compiled locally; it never downloads binaries or checks for updates.
+
+## About this fork
+
+This is a personal, vendored fork of [JakubKontra/claude-profile-manager](https://github.com/JakubKontra/claude-profile-manager), which does the real work; all credit for cpm itself goes to its author, and the logo and demo are theirs. The fork runs cpm under a strict supply-chain policy, because cpm handles Claude Code logins and Keychain tokens. It is not affiliated with upstream and comes with no warranty beyond the MIT license.
+
+| Practice | Where to check it |
+|---|---|
+| No prebuilt binaries, no auto-update, no call home | the self-update command and the GitHub version check are deleted from the code; tests fail if they come back (`cmd/fork_guard_test.go`, `internal/fork_guard_test.go`) |
+| Dependencies vendored, nothing fetched at build time | `vendor/`, built with `-mod=vendor` |
+| A test fails if code newly imports `net/http`, `os/exec`, `syscall`, `unsafe`, `net` and similar, in the module or in `vendor/` | `go test ./internal -run TestFork` |
+| Keychain access uses `/usr/bin/security`, not whatever is first on `PATH` | `internal/keychain_darwin.go` |
+| CI uses a read-only token and actions pinned to commit SHAs | `.github/workflows/test.yml` |
+| Upstream changes are read before they are merged | a manual process, not published here |
+
+Scope and limits: a static, AI-assisted and human-directed review of upstream v1.1.0 (`5d9d6ff`) found no malicious behavior. It is not a professional audit, it covered one commit and not upstream's published binaries, and any ordinary bugs it found are meant for the maintainer first, so they are not described here.
 
 ## Install
 
-```bash
-brew install jakubkontra/tap/cpm
-```
-
-<details>
-<summary><strong>GitHub Releases</strong></summary>
-
-Download the latest binary from [Releases](https://github.com/jakubkontra/claude-profile-manager/releases/latest):
+This fork is not published to Homebrew, GitHub Releases or any registry. Build it from a checkout; the dependencies are vendored, so the build needs no network:
 
 ```bash
-# macOS (Apple Silicon)
-curl -L https://github.com/jakubkontra/claude-profile-manager/releases/latest/download/cpm_darwin_arm64 -o ~/.local/bin/cpm
-chmod +x ~/.local/bin/cpm
+CGO_ENABLED=0 go build -mod=vendor -trimpath -o ~/.local/bin/cpm .
 ```
-
-</details>
-
-<details>
-<summary><strong>Nix / NixOS</strong></summary>
-
-```bash
-# Try it
-nix run github:jakubkontra/claude-profile-manager -- version
-
-# Install into your profile
-nix profile install github:jakubkontra/claude-profile-manager
-```
-
-Or add it as a flake input in your NixOS / home-manager config:
-
-```nix
-inputs.cpm.url = "github:jakubkontra/claude-profile-manager";
-# ...
-environment.systemPackages = [ inputs.cpm.packages.${pkgs.system}.default ];
-```
-
-`cpm upgrade` can't replace a binary in the Nix store; update the flake input instead.
-
-</details>
-
-<details>
-<summary><strong>From source</strong></summary>
-
-```bash
-go install github.com/jakubkontra/cpm@latest
-```
-
-</details>
 
 **Requirements:** macOS or Linux, Claude Code installed and on `PATH`, and `~/.local/bin` on `PATH` (or configure `bin_dir`). On Windows, use cpm inside WSL; native Windows is not supported. On macOS logins live in the Keychain, on Linux and WSL in each profile's `.credentials.json`.
 
@@ -350,9 +315,8 @@ In patterns, `*` matches within one path segment and `**` matches any depth; `~/
 | Command | Description |
 |---------|-------------|
 | `cpm completion <shell>` | Shell completions (bash, zsh, fish, powershell) |
-| `cpm version [--json] [--prerelease]` | Show version + check for updates |
+| `cpm version [--json]` | Show version and commit |
 | `cpm uninstall [--purge] [--dry-run] [--yes]` | Remove wrappers and shell hook lines; `--purge` also deletes profiles, their logins and the config |
-| `cpm upgrade [--prerelease]` | Self-update from GitHub Releases (checksum-verified, never to an older version; Homebrew installs use `brew upgrade`) |
 
 ### Previewing an installation
 
@@ -617,18 +581,13 @@ See [docs/stability.md](docs/stability.md) for what stays compatible across rele
 
 ## Upgrading
 
-```bash
-cpm upgrade         # self-update
-brew upgrade cpm    # or via Homebrew
-```
+This fork has no `cpm upgrade` and no update check: both were removed because they download a prebuilt binary and contact GitHub. To take upstream changes, review them, merge them, and rebuild with the command in [Install](#install).
 
 To remove cpm, run `cpm uninstall`. It deletes the wrappers and the hook lines it recognizes in your rc files (keeping a `.cpm-uninstall.bak` copy) and prints how to remove the binary. `cpm uninstall --purge` also deletes every profile, its login and the config.
 
-Release candidates (`v1.0.0-rc.1`) are published as GitHub prereleases. `cpm upgrade` and Homebrew skip them. To try one, run `cpm upgrade --prerelease`. A release candidate keeps updating to newer release candidates and then to the final release, and never back to an older version.
+## Security
 
-## Contributing and security
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how the code is organized and what every change must keep working, and [SECURITY.md](SECURITY.md) for how cpm handles credentials and how to report a vulnerability. The full command reference is in [docs/cli](docs/cli/cpm.md), and with Homebrew in `man cpm`.
+See [SECURITY.md](SECURITY.md) for how cpm handles credentials. The full command reference is in [docs/cli](docs/cli/cpm.md).
 
 ## License
 
