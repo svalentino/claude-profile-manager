@@ -11,7 +11,6 @@ cpm version [flags]
 ## Flags
 
 - `--json`: output as JSON
-- `--prerelease`: also check prereleases (default when running one)
 
 ## Global flags
 

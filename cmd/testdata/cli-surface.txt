@@ -83,13 +83,10 @@ cpm uninstall [flags]
     --purge bool
     -y, --yes bool
 cpm unlink
-cpm upgrade [flags]
-    --prerelease bool
 cpm use [profile|auto] [flags]
     --shell string
     -q, --quiet bool
 cpm version [flags]
     --json bool
-    --prerelease bool
 cpm which [flags]
     --json bool

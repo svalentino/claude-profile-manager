@@ -190,7 +190,7 @@ func migrateConfigTo(cfg *Config, target int, migrations map[int]func(*Config) e
 	case cfg.Version < 0:
 		return fmt.Errorf("invalid config version %d", cfg.Version)
 	case cfg.Version > target:
-		return fmt.Errorf("config version %d needs a newer cpm (this one supports %d); run cpm upgrade", cfg.Version, target)
+		return fmt.Errorf("config version %d needs a newer cpm (this one supports %d); use a newer cpm build", cfg.Version, target)
 	}
 	for cfg.Version < target {
 		if migrate := migrations[cfg.Version]; migrate != nil {

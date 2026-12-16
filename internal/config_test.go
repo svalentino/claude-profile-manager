@@ -277,7 +277,7 @@ func TestConfigVersion(t *testing.T) {
 	}{
 		{"[profiles.a]\n", ""},
 		{"version = 1\n[profiles.a]\n", ""},
-		{"version = 2\n[profiles.a]\n", "config version 2 needs a newer cpm (this one supports 1); run cpm upgrade"},
+		{"version = 2\n[profiles.a]\n", "config version 2 needs a newer cpm (this one supports 1); use a newer cpm build"},
 		{"version = -1\n[profiles.a]\n", "invalid config version -1"},
 	}
 	for _, c := range cases {

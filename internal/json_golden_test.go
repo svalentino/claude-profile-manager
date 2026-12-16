@@ -128,10 +128,9 @@ func TestJSONGoldenCloud(t *testing.T) {
 }
 
 func TestJSONGoldenVersion(t *testing.T) {
-	// Not parallel: stubs the version and the GitHub API.
+	// Not parallel: stubs the version.
 	stubVersion(t, "0.6.0")
-	fakeReleaseList(t, "v0.7.0")
-	r := VersionInfo(false)
+	r := VersionInfo()
 	r.Commit = "abc1234"
 	assertJSONGolden(t, "version", r)
 }

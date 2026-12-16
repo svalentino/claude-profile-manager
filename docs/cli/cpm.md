@@ -37,7 +37,6 @@ cpm [flags]
 - [cpm status](cpm-status.md): Show sync status of all profiles
 - [cpm uninstall](cpm-uninstall.md): Remove wrappers and shell hook lines (--purge: profiles and logins too)
 - [cpm unlink](cpm-unlink.md): Remove .claude-profile from current directory
-- [cpm upgrade](cpm-upgrade.md): Upgrade cpm to the latest version from GitHub Releases
 - [cpm use](cpm-use.md): Switch the current shell to a profile (use with eval)
 - [cpm version](cpm-version.md): Print version information
 - [cpm which](cpm-which.md): Show the currently active profile

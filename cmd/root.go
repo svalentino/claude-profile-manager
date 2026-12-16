@@ -35,7 +35,7 @@ func NewRoot() *cobra.Command {
 	root := &cobra.Command{
 		Use:           "cpm",
 		Short:         "Claude Profile Manager — manage multiple Claude Code accounts",
-		Long:          internal.Banner + "\n  Manage multiple Claude Code accounts with isolated profiles.\n  https://github.com/jakubkontra/claude-profile-manager",
+		Long:          internal.Banner + "\n  Manage multiple Claude Code accounts with isolated profiles.",
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
@@ -70,7 +70,6 @@ func NewRoot() *cobra.Command {
 		linkCmd(),
 		unlinkCmd(),
 		versionCmd(),
-		upgradeCmd(),
 		uninstallCmd(),
 		cloudCmd(),
 		docsCmd(),

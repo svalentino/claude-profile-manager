@@ -949,7 +949,7 @@ func (a *App) mergeConfigTOML(pulledPath, localConfigPath string) error {
 		return err
 	}
 	if pulled.Version > ConfigVersion {
-		return fmt.Errorf("the cloud config has version %d, which needs a newer cpm (this one supports %d); run cpm upgrade on this machine", pulled.Version, ConfigVersion)
+		return fmt.Errorf("the cloud config has version %d, which needs a newer cpm (this one supports %d); use a newer cpm build on this machine", pulled.Version, ConfigVersion)
 	}
 
 	localData, err := os.ReadFile(localPath)
